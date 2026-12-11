@@ -1,35 +1,161 @@
+
 <!doctype html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ToDo</title>
+  <meta name="theme-color" content="#101426">
+  <title>ToDo - Midnight Planner</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
   <main class="app">
+
     <header class="app-header">
-      <img class="app-icon" src="image/notebook.svg" alt="メモ帳">
-      <h1>ToDo</h1>
-    </header>
+  <svg class="alien-icon" viewBox="0 0 52 52" role="img" aria-label="かわいい宇宙人">
+    <!-- アンテナ -->
+    <path d="M20 10 L16 4" />
+    <circle cx="15" cy="3" r="2" />
+    <path d="M32 10 L36 4" />
+    <circle cx="37" cy="3" r="2" />
 
-    <form id="todo-form" class="todo-form">
-      <label for="todo-input">やること</label>
-      <div class="form-row">
-        <input id="todo-input" type="text" maxlength="100" required>
-        <button type="submit">追加</button>
-      </div>
-    </form>
+    <!-- 顔 -->
+    <path d="M26 9
+      C15 9 9 17 9 28
+      C9 38 16 45 26 45
+      C36 45 43 38 43 28
+      C43 17 37 9 26 9 Z" />
 
-    <section class="todo-section" aria-labelledby="todo-heading">
-      <div class="section-heading">
-        <h2 id="todo-heading">一覧</h2>
+    <!-- 目 -->
+    <ellipse cx="19" cy="26" rx="3.5" ry="5" />
+    <ellipse cx="33" cy="26" rx="3.5" ry="5" />
+
+    <!-- 口 -->
+    <path d="M22 35 Q26 38 30 35" />
+
+    <!-- ほっぺ -->
+    <path d="M12 32 L15 33" />
+    <path d="M37 33 L40 32" />
+
+    <!-- 星 -->
+    <path d="M46 12 L47 15 L50 16 L47 17 L46 20 L45 17 L42 16 L45 15 Z" />
+  </svg>
+
+  <h1>ToDo</h1>
+</header>
+
+    <section class="goals-section" id="goals-section">
+      <div class="month-heading">
+        <p class="eyebrow">YOUR MONTHLY DESTINATIONS</p>
+        <div class="month-title-row">
+          <button id="prev-month" class="month-nav" type="button" aria-label="前の月">‹</button>
+          <h2 id="month-title">2026年12月</h2>
+          <button id="next-month" class="month-nav" type="button" aria-label="次の月">›</button>
+        </div>
+        <p class="section-caption">今月、叶えたい3つの目標</p>
       </div>
-      <ul id="todo-list" class="todo-list"></ul>
-      <p id="empty-message" class="empty-message">ToDoはありません。</p>
+
+      <div id="monthly-goals" class="monthly-goals">
+        <label class="goal-row">
+          <span class="goal-number">01</span>
+          <input class="goal-input" type="text" maxlength="80" placeholder="1つ目の目標を入力">
+        </label>
+        <label class="goal-row">
+          <span class="goal-number">02</span>
+          <input class="goal-input" type="text" maxlength="80" placeholder="2つ目の目標を入力">
+        </label>
+        <label class="goal-row">
+          <span class="goal-number">03</span>
+          <input class="goal-input" type="text" maxlength="80" placeholder="3つ目の目標を入力">
+        </label>
+      </div>
+
+      <p class="goal-note">毎日の小さな達成を、目標への一歩に。</p>
     </section>
-    <footer>データはこのブラウザに保存されます。</footer>
+
+    <section class="calendar-section">
+      <div class="section-heading">
+        <h2>Calendar</h2>
+        <span class="section-jp">月間カレンダー</span>
+      </div>
+
+      <div class="calendar-weekdays" aria-hidden="true">
+        <span>日</span>
+        <span>月</span>
+        <span>火</span>
+        <span>水</span>
+        <span>木</span>
+        <span>金</span>
+        <span>土</span>
+      </div>
+
+      <div id="calendar-grid" class="calendar-grid"></div>
+
+      <div class="calendar-legend">
+        <span><i class="legend-dot planned"></i>予定あり</span>
+        <span><i class="legend-dot achieved"></i>達成した日</span>
+        <span><i class="legend-dot selected"></i>選択中</span>
+      </div>
+    </section>
+
+    <section class="daily-section">
+      <div class="section-heading daily-heading">
+        <div>
+          <p class="eyebrow">YOUR DAILY PLAN</p>
+          <h2 id="selected-date-title">今日の予定</h2>
+        </div>
+        <span id="daily-count" class="daily-count">0件</span>
+      </div>
+
+      <form id="todo-form" class="todo-form">
+        <label for="todo-input">この日の予定を追加</label>
+        <div class="form-row">
+          <input
+            id="todo-input"
+            type="text"
+            maxlength="100"
+            placeholder="やることを入力してね"
+            required
+          >
+          <button type="submit" class="add-button">追加</button>
+        </div>
+      </form>
+
+      <ul id="todo-list" class="todo-list"></ul>
+
+      <p id="empty-message" class="empty-message">
+        この日の予定はまだありません。
+      </p>
+
+      <button id="achieve-button" class="achieve-button" type="button">
+        <span class="rocket-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M27 8C33 5 40 5 43 5C43 8 43 15 40 21L29 32L16 19L27 8Z"/>
+            <path d="M16 19L10 20L5 27L17 29"/>
+            <path d="M29 32L27 39L20 44L19 32"/>
+            <circle cx="32" cy="16" r="4"/>
+            <path d="M13 32C10 34 9 38 10 40C13 41 17 40 19 37"/>
+          </svg>
+        </span>
+        <span id="achieve-button-text">この日を達成！</span>
+      </button>
+
+      <p class="achievement-note">
+        達成ボタンを押すと、ロケットが月間目標へ飛んでいくよ。
+      </p>
+    </section>
+
+    <footer>
+      <p>データはこのブラウザに保存されます。</p>
+    </footer>
+
   </main>
 </body>
 </html>
